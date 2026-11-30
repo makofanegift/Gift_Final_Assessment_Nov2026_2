@@ -22,6 +22,7 @@ public class LoginSteps extends Base {
     }
     @Then("I should be logged in successfully")
     public void i_should_be_logged_in_successfully() {
+        dashboardPage.verifyLoginSuccess();
 
     }
 }

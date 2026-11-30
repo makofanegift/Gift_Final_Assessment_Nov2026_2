@@ -1,5 +1,6 @@
 package Steps;
 
+import Pages.DashboardPage;
 import Pages.HomePage;
 import Pages.LoginPage;
 import Pages.RegistrationPage;
@@ -19,6 +20,7 @@ public class Base {
     final LoginPage loginPage;
     final String adminUsername;
     final String adminPassword;
+    final DashboardPage dashboardPage;
 
 
     public Base(){
@@ -29,10 +31,9 @@ public class Base {
         loginPage = PageFactory.initElements(driver, LoginPage.class);
         adminUsername = ConfigReader.getRequired("adminUsername");
         adminPassword = ConfigReader.getRequired("adminPassword");
+        dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
 
     }
-
-
 
 
 }
