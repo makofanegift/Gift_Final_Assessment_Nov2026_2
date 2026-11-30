@@ -1,8 +1,11 @@
 package Pages;
 
+import io.cucumber.java.nl.Stel;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import static org.testng.AssertJUnit.assertTrue;
 
 public class RegistrationPage extends BasePage{
 
@@ -26,6 +29,9 @@ public class RegistrationPage extends BasePage{
 
     @FindBy(id = "register-group")
     WebElement registerSelectGroupDropdownId;
+
+    @FindBy(id = "register-submit")
+    WebElement clickCreateAccountButtonId;
 
     public RegistrationPage(WebDriver driver){
         super(driver);
@@ -63,6 +69,16 @@ public class RegistrationPage extends BasePage{
     public void selectGroupFromDropdown(String group){
         selectFromDropdownByVisibleText(registerSelectGroupDropdownId, group);
 
+    }
+
+    public void clickCreateAccountButton(){
+        click(clickCreateAccountButtonId);
+    }
+
+    public void verifySuccessfulUserCreateAccount(){
+        String alertMessage = getAlertTextAndAccept();
+        assertTrue("Unexpected alert message: " + alertMessage,
+                alertMessage.contains("Registration submitted successfully"));
     }
 
 

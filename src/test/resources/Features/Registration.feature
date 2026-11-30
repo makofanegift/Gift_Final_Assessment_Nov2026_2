@@ -1,4 +1,7 @@
+@registration
 Feature: Registration
+
+  @userRegistration
   Scenario: User registration to Ndosi website
     Given I am on home page
     And I click login button

@@ -1,9 +1,12 @@
 package Pages;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
 
 import java.time.Duration;
 
@@ -28,6 +31,10 @@ public class BasePage {
         return wait.until(visibilityOf(element));
     }
 
+    protected void verifyElementIsDisplayed(WebElement element){
+        waitUntilElementIsVisible(element).isDisplayed();
+    }
+
     protected void click(WebElement element){
         waitUntilElementToBeClickable(element).click();
 
@@ -41,7 +48,11 @@ public class BasePage {
     protected void selectFromDropdownByVisibleText(WebElement dropdown, String text){
         new Select(waitUntilElementIsVisible(dropdown)).selectByVisibleText(text);
     }
-
-
+    protected String getAlertTextAndAccept(){
+        Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+        String alertText = alert.getText();
+        alert.accept();
+        return alertText;
+    }
 
 }
