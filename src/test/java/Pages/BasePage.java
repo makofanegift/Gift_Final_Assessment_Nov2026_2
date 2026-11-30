@@ -32,6 +32,7 @@ public class BasePage {
     }
 
     protected void verifyElementIsDisplayed(WebElement element){
+
         waitUntilElementIsVisible(element).isDisplayed();
     }
 
