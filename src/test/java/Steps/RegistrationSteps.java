@@ -52,10 +52,12 @@ public class RegistrationSteps extends Base{
     }
     @When("I click Create Account button")
     public void i_click_create_account_button() {
+        registrationPage.clickCreateAccountButton();
 
     }
     @Then("I should see Registration submitted successfully popup screen")
     public void i_should_see_registration_submitted_successfully_popup_screen() {
+        registrationPage.verifySuccessfulUserCreateAccount();
 
     }
 }

@@ -14,7 +14,7 @@ public class HomePage extends BasePage {
     }
 
     public void verifyHomePageIsDisplayed(){
-        waitUntilElementIsVisible(homePageLoginButton).isDisplayed();
+        verifyElementIsDisplayed(homePageLoginButton);
 
     }
 
