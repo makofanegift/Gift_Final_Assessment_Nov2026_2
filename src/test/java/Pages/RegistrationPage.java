@@ -72,6 +72,7 @@ public class RegistrationPage extends BasePage{
     }
 
     public void clickCreateAccountButton(){
+
         click(clickCreateAccountButtonId);
     }
 

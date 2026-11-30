@@ -4,6 +4,8 @@ target/
 !**/src/test/**/target/
 .kotlin
 .idea/
+.test-output/
+
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
