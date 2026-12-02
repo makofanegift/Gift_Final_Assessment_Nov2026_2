@@ -9,6 +9,10 @@ public class DashboardPage extends BasePage {
     @FindBy(xpath = "//span[text()='Welcome']")
     WebElement welcomeText;
 
+    @FindBy(xpath = "//span[text()='Menu']")
+    WebElement verifyDashboardMenuButtonIsDisplayedXpath;
+
+
     public DashboardPage(WebDriver driver){
         super(driver);
 
@@ -16,6 +20,7 @@ public class DashboardPage extends BasePage {
 
     public void verifyLoginSuccess() {
         verifyElementIsDisplayed(welcomeText);
+        verifyElementIsDisplayed(verifyDashboardMenuButtonIsDisplayedXpath);
 
     }
 

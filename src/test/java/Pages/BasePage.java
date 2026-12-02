@@ -25,6 +25,7 @@ public class BasePage {
     }
 
     protected WebElement waitUntilElementToBeClickable(WebElement element){
+
         return wait.until(elementToBeClickable(element));
     }
     protected WebElement waitUntilElementIsVisible(WebElement element){
@@ -47,7 +48,12 @@ public class BasePage {
     }
 
     protected void selectFromDropdownByVisibleText(WebElement dropdown, String text){
-        new Select(waitUntilElementIsVisible(dropdown)).selectByVisibleText(text);
+        //new Select(waitUntilElementIsVisible(dropdown)).selectByVisibleText(text);
+        waitUntilElementToBeClickable(dropdown);
+        Select select = new Select(dropdown);
+        wait.until(d -> select.getOptions().size() > 1);
+        select.selectByVisibleText(text);
+
     }
     protected String getAlertTextAndAccept(){
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
