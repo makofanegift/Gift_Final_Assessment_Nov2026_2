@@ -82,5 +82,5 @@ public class RegistrationPage extends BasePage{
                 alertMessage.contains("Registration submitted successfully"));
     }
 
-
+//INSERT THIS DATA INTO THE DB UPON SUCCESSFUL REGISTRATION
 }

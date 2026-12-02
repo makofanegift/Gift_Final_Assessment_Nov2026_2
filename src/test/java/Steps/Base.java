@@ -1,11 +1,7 @@
 package Steps;
 
-import Pages.DashboardPage;
-import Pages.HomePage;
-import Pages.LoginPage;
-import Pages.RegistrationPage;
+import Pages.*;
 import TestData.UserData;
-import Utils.BrowserFactory;
 import Utils.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
@@ -21,17 +17,19 @@ public class Base {
     final String adminUsername;
     final String adminPassword;
     final DashboardPage dashboardPage;
+    final NewUserApprovalPage newlyRegisteredUserApprovalPage;
 
 
     public Base(){
         driver = Hooks.getDriver();
         homePage = PageFactory.initElements(driver, HomePage.class);
         registrationPage = PageFactory.initElements(driver, RegistrationPage.class);
-        userData = new UserData();
+        userData = Hooks.getUserData();
         loginPage = PageFactory.initElements(driver, LoginPage.class);
         adminUsername = ConfigReader.getRequired("adminUsername");
         adminPassword = ConfigReader.getRequired("adminPassword");
         dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
+        newlyRegisteredUserApprovalPage = PageFactory.initElements(driver, NewUserApprovalPage.class);
 
     }
 
