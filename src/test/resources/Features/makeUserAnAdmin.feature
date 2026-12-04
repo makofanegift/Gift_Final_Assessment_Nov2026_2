@@ -27,7 +27,7 @@ Feature: Make a user an admin
 
   @makeUserAnAdmin
   Scenario: Make a user an admin to Ndosi website
-    Given User has been approved to login on Ndosi website
+    Given User has an approved account to login on Ndosi website
     And I click Users on the Admin Panel
     And I search for the user email to be made an admin user
     And I select the Admin option from the dropdown under Roles
