@@ -55,6 +55,13 @@ public class BasePage {
         select.selectByVisibleText(text);
 
     }
+
+    protected void selectElementFromDropdownByValue(WebElement dropdown, String value){
+        waitUntilElementToBeClickable(dropdown);
+        new Select(dropdown).selectByValue(value);
+
+
+    }
     protected String getAlertTextAndAccept(){
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
         String alertText = alert.getText();

@@ -43,20 +43,21 @@ public class MakeUserAnAdminPage extends BasePage{
 
     }
 
-    public void clickOnAdminPanel() {
+    public void clickUsersOnAdminPanel() {
         click(clickUsersOnTheAdminPanelXpath);
 
 
     }
 
-    public void searchTheAdminForApproval(String searchTheUser) {
+    public void searchUserForAdminApproval(String searchTheUser) {
         verifyElementIsDisplayed(usersSearchBarXpath);
         enterText(usersSearchBarXpath, searchTheUser);
 
     }
 
     public void selectAdminRoleFromDropdown(String userRole) {
-        selectFromDropdownByVisibleText(selectUserRoleFromDropdownXpath, userRole);
+        selectElementFromDropdownByValue(selectUserRoleFromDropdownXpath, userRole);
+
 
     }
 
