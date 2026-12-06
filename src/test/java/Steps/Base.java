@@ -4,6 +4,7 @@ import Pages.*;
 import TestData.UserData;
 import Utils.ConfigReader;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.devtools.latest.page.Page;
 import org.openqa.selenium.support.PageFactory;
 
 public class Base {
@@ -18,6 +19,7 @@ public class Base {
     final String adminPassword;
     final DashboardPage dashboardPage;
     final NewUserApprovalPage newlyRegisteredUserApprovalPage;
+    final MakeUserAnAdminPage makeUserAnAdminPage;
 
 
     public Base(){
@@ -30,6 +32,7 @@ public class Base {
         adminPassword = ConfigReader.getRequired("adminPassword");
         dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
         newlyRegisteredUserApprovalPage = PageFactory.initElements(driver, NewUserApprovalPage.class);
+        makeUserAnAdminPage = PageFactory.initElements(driver, MakeUserAnAdminPage.class);
 
     }
 

@@ -9,6 +9,7 @@ import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
 
 public class Hooks {
@@ -51,9 +52,14 @@ public class Hooks {
     @AfterStep
     public void addScreenshots(Scenario scenario){
       //  if(scenario.isFailed()){
+        try{
             byte[] screenshot = ((TakesScreenshot)getDriver()).getScreenshotAs(OutputType.BYTES);
             scenario.attach(screenshot, "image/png", "image");
-      //  }
+        }catch (UnhandledAlertException e){
+            // an alert is open; the step that handles it takes over
+
+        }
+
     }
 
 

@@ -1,5 +1,6 @@
 package Utils;
 
+import org.openqa.selenium.UnexpectedAlertBehaviour;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -18,6 +19,7 @@ public class BrowserFactory {
 
         ChromeOptions options = new ChromeOptions();
         //options.addArguments("--headless");
+        options.setUnhandledPromptBehaviour(UnexpectedAlertBehaviour.IGNORE);
 
         switch (browserChoice.toLowerCase(Locale.ROOT)) {
             case "chrome":
