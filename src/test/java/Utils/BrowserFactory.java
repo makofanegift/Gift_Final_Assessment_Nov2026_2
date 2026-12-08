@@ -17,8 +17,14 @@ public class BrowserFactory {
 
     public static WebDriver startBrowser(String browserChoice, String url){
 
+        // Headless is off by default (local runs). CI passes -Dheadless=true.
+        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+
         ChromeOptions options = new ChromeOptions();
-        //options.addArguments("--headless");
+        if (headless) {
+            options.addArguments("--headless=new", "--window-size=1920,1080",
+                    "--no-sandbox", "--disable-dev-shm-usage");
+        }
         options.setUnhandledPromptBehaviour(UnexpectedAlertBehaviour.IGNORE);
 
         switch (browserChoice.toLowerCase(Locale.ROOT)) {
@@ -39,7 +45,10 @@ public class BrowserFactory {
                 break;
         }
 
-        driver.manage().window().maximize();
+        // In headless mode maximize() shrinks the window, so keep --window-size instead.
+        if (!headless) {
+            driver.manage().window().maximize();
+        }
         driver.get(url);
         return driver;
     }

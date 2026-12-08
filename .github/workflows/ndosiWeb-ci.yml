@@ -1,0 +1,77 @@
+name: Ndosi Web CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndosi-web-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Compile only. 'verify' would also run the browser tests, which
+      # belong to the web-test job below.
+      - name: Compile main and test sources
+        run: mvn --batch-mode --no-transfer-progress test-compile
+
+  web-test:
+    name: Web UI test
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Chrome is preinstalled on ubuntu-latest and Selenium Manager
+      # downloads the matching chromedriver, so no browser setup is needed.
+      - name: Show Chrome version
+        run: google-chrome --version
+
+      # -Dheadless=true is read by Utils/BrowserFactory.
+      - name: Run Cucumber tests (headless Chrome)
+        run: mvn --batch-mode --no-transfer-progress test -Dheadless=true
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-test-results
+          path: |
+            test-output/
+            target/cucumber-report.html
+            target/surefire-reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  jobs:
