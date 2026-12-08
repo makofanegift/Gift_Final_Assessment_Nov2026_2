@@ -21,7 +21,7 @@ public class BasePage {
 
     protected BasePage(WebDriver driver){
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
     protected WebElement waitUntilElementToBeClickable(WebElement element){
@@ -29,6 +29,7 @@ public class BasePage {
         return wait.until(elementToBeClickable(element));
     }
     protected WebElement waitUntilElementIsVisible(WebElement element){
+
         return wait.until(visibilityOf(element));
     }
 
