@@ -50,10 +50,10 @@ public class MakeUserAnAdminPage extends BasePage{
     }
 
     public void searchUserForAdminApproval(String searchTheUser) {
-        verifyElementIsDisplayed(usersSearchBarXpath);
+        waitUntilElementIsVisible(usersSearchBarXpath, 60);   // Users list can load slowly on CI
         enterText(usersSearchBarXpath, searchTheUser);
-
     }
+
 
     public void selectAdminRoleFromDropdown(String userRole) {
         selectElementFromDropdownByValue(selectUserRoleFromDropdownXpath, userRole);
