@@ -33,6 +33,12 @@ public class BasePage {
         return wait.until(visibilityOf(element));
     }
 
+    protected WebElement waitUntilElementIsVisible(WebElement element, int timeoutSeconds){
+        return new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds))
+                .until(visibilityOf(element));
+    }
+
+
     protected void verifyElementIsDisplayed(WebElement element){
 
         waitUntilElementIsVisible(element).isDisplayed();
