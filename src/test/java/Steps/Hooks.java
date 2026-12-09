@@ -18,6 +18,7 @@ public class Hooks {
     private static final ThreadLocal<UserData> USER_DATA = new ThreadLocal<>();
 
     public static UserData getUserData(){
+
         return USER_DATA.get();
     }
 

@@ -39,3 +39,10 @@ Feature: Make a user an admin
     When I accept popup confirmation to logout
     Then I should be back on Home page
 
+    And I click login button
+    And I enter the registered user email on the Login Page
+    And I enter the registered user password on the Login Page
+    When I click submit button
+    Then I should be logged in successfully
+    And I should see the Admin Panel option on the dashboard
+

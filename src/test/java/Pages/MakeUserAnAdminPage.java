@@ -106,4 +106,6 @@ public class MakeUserAnAdminPage extends BasePage{
         verifyElementIsDisplayed(homePageLoginButton);
 
     }
+
+    
 }
