@@ -1,6 +1,7 @@
 package Steps;
 
 import Steps.Base;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.*;
 
 public class LoginSteps extends Base {
@@ -23,6 +24,24 @@ public class LoginSteps extends Base {
     @Then("I should be logged in successfully")
     public void i_should_be_logged_in_successfully() {
         dashboardPage.verifyLoginSuccess();
+
+    }
+
+    @And("I enter the registered user email on the Login Page")
+    public void iEnterTheRegisteredUserEmailOnTheLoginPage() {
+        loginPage.enterUsernameOnLoginPage(userData.getEmail());
+
+    }
+
+    @And("I enter the registered user password on the Login Page")
+    public void iEnterTheRegisteredUserPasswordOnTheLoginPage() {
+        loginPage.enterPasswordOnLoginPage(userData.getPassword());
+
+    }
+
+    @And("I should see the Admin Panel option on the dashboard")
+    public void iShouldSeeTheAdminPanelOptionOnTheDashboard() {
+        dashboardPage.verifyAdminPanelIsAvailable();
 
     }
 }
