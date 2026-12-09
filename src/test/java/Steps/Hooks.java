@@ -41,14 +41,14 @@ public class Hooks {
 
     }
 
-//    @After
-//    public void closeBrowser(){
-//        WebDriver driver = DRIVER.get();
-//        if(driver != null){
-//            driver.quit();
-//
-//        }
-//    }
+    @After
+    public void closeBrowser(){
+        WebDriver driver = DRIVER.get();
+        if(driver != null){
+            driver.quit();
+
+        }
+    }
 
     @AfterStep
     public void addScreenshots(Scenario scenario){
