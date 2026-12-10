@@ -15,7 +15,7 @@ public class BrowserFactory {
 
     static WebDriver driver;
 
-    public static WebDriver startBrowser(String browserChoice, String url){
+    public static WebDriver startBrowser(String browserChoice, String url) {
 
         // Headless is off by default (local runs). CI passes -Dheadless=true.
         boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
