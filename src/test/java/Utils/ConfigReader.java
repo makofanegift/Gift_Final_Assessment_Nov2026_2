@@ -4,12 +4,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-import static freemarker.template.utility.ClassUtil.loadProperties;
 
 public class ConfigReader {
 
     private static final String CONFIG_FILE = "config.properties";
-    private static final Properties PROPERTIES = loadProperties();
+    private static final String LOCAL_CONFIG_FILE = "config.local.properties";
+    private static final Properties PROPERTIES = loadAll();
 
     private ConfigReader(){
 
@@ -18,23 +18,40 @@ public class ConfigReader {
     public static String getRequired(String key){
         String value = PROPERTIES.getProperty(key);
         if(value == null || value.isBlank()){
-            throw new IllegalStateException("Missing required properties");
+            throw new IllegalStateException("Missing required property: " + key);
         }
         return value.trim();
 
     }
 
-    private static Properties loadProperties(){
+    public static String getOptional(String key, String defaultValue){
+        String value = PROPERTIES.getProperty(key);
+        if(value == null || value.isBlank()){
+            return defaultValue;
+        }
+        return value.trim();
+
+    }
+
+    private static Properties loadAll(){
         Properties properties = new Properties();
-        try(InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream(CONFIG_FILE)){
+        loadInto(properties, CONFIG_FILE, true);
+        loadInto(properties, LOCAL_CONFIG_FILE, false);
+        return properties;
+    }
+
+    private static void loadInto(Properties target, String fileName, boolean mandatory){
+        try(InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream(fileName)){
             if(input == null){
-                throw new IllegalStateException("Configuration file not found: " + CONFIG_FILE);
+                if(mandatory){
+                    throw new IllegalStateException("Configuration file not found: " + fileName);
+                }
+                return;
             }
-            properties.load(input);
-            return properties;
+            target.load(input);
 
         } catch (IOException e){
-            throw new IllegalStateException("Unable to read the config: " + CONFIG_FILE);
+            throw new IllegalStateException("Unable to read the config: " + fileName, e);
         }
     }
 }
