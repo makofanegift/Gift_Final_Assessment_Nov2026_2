@@ -1,5 +1,6 @@
 package Steps;
 
+import Utils.DatabaseUtils;
 import io.cucumber.java.en.*;
 
 public class RegistrationSteps extends Base{
@@ -48,6 +49,7 @@ public class RegistrationSteps extends Base{
     @Then("I should see Registration submitted successfully popup screen")
     public void i_should_see_registration_submitted_successfully_popup_screen() {
         registrationPage.verifySuccessfulUserCreateAccount();
+        //DatabaseUtils.insertUser(userData);
 
     }
 }

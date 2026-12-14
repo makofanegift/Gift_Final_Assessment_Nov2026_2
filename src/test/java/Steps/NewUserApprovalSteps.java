@@ -1,5 +1,6 @@
 package Steps;
 
+import Utils.DatabaseUtils;
 import io.cucumber.java.en.*;
 
 public class NewUserApprovalSteps extends Base {
@@ -37,6 +38,7 @@ public class NewUserApprovalSteps extends Base {
     @Then("I should be successfully approved the new user")
     public void i_should_be_successfully_approved_the_new_user() {
         newlyRegisteredUserApprovalPage.verifyUserApprovalsSuccessMessageIsDisplayed();
+        DatabaseUtils.insertUser(userData);
 
     }
 }
