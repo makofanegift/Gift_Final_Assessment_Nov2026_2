@@ -1,7 +1,5 @@
 package Steps;
 
-import Steps.Base;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.*;
 
 public class LoginSteps extends Base {
@@ -44,4 +42,5 @@ public class LoginSteps extends Base {
         dashboardPage.verifyAdminPanelIsAvailable();
 
     }
+
 }

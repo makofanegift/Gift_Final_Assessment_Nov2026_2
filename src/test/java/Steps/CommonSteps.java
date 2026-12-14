@@ -1,5 +1,6 @@
 package Steps;
 
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.*;
 
 // Steps shared by more than one feature file (Registration, Login, ...).
@@ -16,4 +17,5 @@ public class CommonSteps extends Base{
         homePage.clickLoginButton();
 
     }
+
 }
