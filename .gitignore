@@ -5,6 +5,7 @@ target/
 .kotlin
 .idea/
 test-output/
+config.local.properties
 
 
 ### IntelliJ IDEA ###
